@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs (we'll build fresh in Docker)
+dist
+**/dist
+build
+**/build
+
+# Development files
+.git
+.gitignore
+*.md
+.env
+.env.*
+
+# Data directories (use volumes instead)
+data
+uploads
+
+# IDE/Editor
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker files (prevent recursive copying)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+coverage

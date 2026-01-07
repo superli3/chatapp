@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  chatapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatapp
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app
+      # API keys can be passed via environment variables
+      # - ANTHROPIC_API_KEY=your-key-here
+      # - GEMINI_API_KEY=your-key-here
+      # For connecting to Ollama running on host machine:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    volumes:
+      # Persist chat history and settings
+      - chatapp-data:/app/data
+      # Persist uploaded files
+      - chatapp-uploads:/app/uploads
+    restart: unless-stopped
+    # Enable access to host services (for Ollama)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  chatapp-data:
+    name: chatapp-data
+  chatapp-uploads:
+    name: chatapp-uploads
